@@ -1,0 +1,26 @@
+name: Build Blender
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Clone Blender
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          git submodule update --init --recursive
+
+      - name: Build Blender
+        run: |
+          build_files/windows/make.bat
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-build
+          path: build_windows*
